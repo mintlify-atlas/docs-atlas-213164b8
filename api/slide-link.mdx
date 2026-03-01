@@ -1,0 +1,72 @@
+---
+title: SlideLink
+description: Styled Next.js Link component for navigating between slides, to breakout pages, or to external URLs
+---
+
+## Overview
+
+`SlideLink` is a pre-styled Next.js `<Link>` component designed for navigation within slide decks. It provides two visual styles: a solid primary button and a bordered ghost button.
+
+## Props
+
+<ParamField path="href" type="string" required>
+  The destination URL. Can be a slide path, breakout page, or external URL.
+</ParamField>
+
+<ParamField path="children" type="React.ReactNode" required>
+  The link content (text, icons, etc.).
+</ParamField>
+
+<ParamField path="variant" type="SlideLinkVariant" default="primary">
+  Visual style. `"primary"` is a solid button; `"ghost"` is a bordered transparent button.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the link.
+</ParamField>
+
+## Type Definitions
+
+```typescript
+type SlideLinkVariant = 'primary' | 'ghost';
+```
+
+## Usage Examples
+
+### Basic navigation to breakout page
+
+```tsx
+import { SlideLink } from 'nextjs-slides';
+
+<SlideLink href="/slides/demo1">Breakout page →</SlideLink>
+```
+
+### Ghost variant for exit link
+
+```tsx
+<SlideLink href="/" variant="ghost">Exit deck</SlideLink>
+```
+
+### Custom styling
+
+```tsx
+<SlideLink 
+  href="/slides/5" 
+  variant="primary"
+  className="mt-4 text-lg"
+>
+  Continue to next section
+</SlideLink>
+```
+
+## Styling
+
+The component applies these base classes:
+- `nxs-slide-link` - Base identifier class
+- Flexbox layout with centered content
+- Rounded corners, padding, and smooth transitions
+
+**Primary variant**: Solid background with hover opacity effect  
+**Ghost variant**: Transparent background with border and muted hover state
+
+You can override styles using Tailwind CSS classes via the `className` prop.

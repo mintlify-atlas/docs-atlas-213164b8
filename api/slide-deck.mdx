@@ -1,0 +1,97 @@
+---
+title: SlideDeck
+description: Top-level slide deck provider that wraps the current slide's content
+---
+
+## Overview
+
+`SlideDeck` is the main provider component that wraps your slides layout. It provides keyboard navigation, ViewTransition animations, progress UI, an optional exit button, and presenter sync capabilities.
+
+Place this component in your slides layout (e.g. `app/slides/layout.tsx`).
+
+**Important:** `SlideDeck` must be the **direct child** of the layout (no wrapper div) for the deck-unveil exit animation to work correctly.
+
+## Props
+
+<ParamField path="slides" type="React.ReactNode[]" required>
+  Array of slide components to display in the deck.
+</ParamField>
+
+<ParamField path="children" type="React.ReactNode" required>
+  The current slide's content (typically passed from the layout).
+</ParamField>
+
+<ParamField path="basePath" type="string" default="/slides">
+  Base path for slide URLs. Use this when you have multiple decks or non-standard routing.
+</ParamField>
+
+<ParamField path="exitUrl" type="string">
+  URL to navigate to when exiting the deck. When set, shows an × button in the top-right corner.
+</ParamField>
+
+<ParamField path="showProgress" type="boolean" default="true">
+  Show progress dots at the bottom of the viewport.
+</ParamField>
+
+<ParamField path="showCounter" type="boolean" default="true">
+  Show slide counter (e.g. "3 / 10") in the bottom-right corner.
+</ParamField>
+
+<ParamField path="syncEndpoint" type="string">
+  API endpoint for presenter ↔ phone sync. When set, POSTs the current slide on navigation for `SlideNotesView` to poll. See the sync route handlers documentation.
+</ParamField>
+
+<ParamField path="speakerNotes" type="(string | React.ReactNode | null)[]">
+  Speaker notes per slide (same index as slides array). Use `parseSpeakerNotes()` to load from a markdown file.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional className for the deck container. Useful for applying custom styling or font classes to specific decks.
+</ParamField>
+
+## Features
+
+- **Keyboard navigation** — Arrow keys and Space to navigate slides
+- **ViewTransition animations** — Slide-in/out with directional awareness
+- **Progress UI** — Dots and a counter at the bottom of the viewport
+- **Exit button** — When `exitUrl` is set, shows an × in the top-right corner
+- **Presenter sync** — When `syncEndpoint` is set, POSTs the current slide on navigation
+
+## Usage
+
+```tsx
+// app/slides/layout.tsx
+import { SlideDeck } from 'nextjs-slides';
+import { slides } from './slides';
+
+export default function SlidesLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <SlideDeck slides={slides} exitUrl="/" syncEndpoint="/api/nxs-sync">
+      {children}
+    </SlideDeck>
+  );
+}
+```
+
+## Multiple Decks
+
+You can have multiple slide decks with different configurations:
+
+```tsx
+// app/slides-alt/layout.tsx
+import { SlideDeck } from 'nextjs-slides';
+import { slides } from './slides';
+
+export default function AltSlidesLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <SlideDeck 
+      slides={slides} 
+      basePath="/slides-alt"
+      exitUrl="/"
+      className="font-serif"
+    >
+      {children}
+    </SlideDeck>
+  );
+}
+```

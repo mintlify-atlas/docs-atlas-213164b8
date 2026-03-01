@@ -1,0 +1,74 @@
+---
+title: SlideBadge
+description: Small pill-shaped label component for categorizing slides
+---
+
+## SlideBadge
+
+Small pill-shaped label, typically placed above a title to categorise the slide (e.g. component name, topic tag).
+
+## Props
+
+<ParamField path="children" type="React.ReactNode" required>
+  The badge label content
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply
+</ParamField>
+
+## Usage
+
+```tsx
+import { Slide, SlideBadge, SlideTitle } from 'nextjs-slides';
+
+export default function MySlide() {
+  return (
+    <Slide>
+      <SlideBadge>Component API</SlideBadge>
+      <SlideTitle>SlideTitle</SlideTitle>
+    </Slide>
+  );
+}
+```
+
+## Topic Tags
+
+```tsx
+<Slide align="left">
+  <SlideBadge>Advanced</SlideBadge>
+  <SlideTitle>Performance Optimization</SlideTitle>
+  <SlideSubtitle>Techniques for large-scale applications</SlideSubtitle>
+</Slide>
+```
+
+## Custom Styling
+
+```tsx
+<SlideBadge className="bg-blue-500 text-white">
+  New Feature
+</SlideBadge>
+```
+
+## Multiple Badges
+
+```tsx
+<Slide>
+  <div className="flex gap-2">
+    <SlideBadge>React</SlideBadge>
+    <SlideBadge>TypeScript</SlideBadge>
+  </div>
+  <SlideTitle>Type-Safe Components</SlideTitle>
+</Slide>
+```
+
+## Styling Details
+
+- Shape: Pill-shaped with `rounded-full`
+- Default colors: `bg-foreground` background, `text-background` text
+- Padding: `px-4 py-1.5`
+- Font size: `text-sm`
+- Font weight: `font-semibold`
+- Letter spacing: `tracking-wide`
+- Display: `inline-block` with `w-fit` and `shrink-0`
+- Semantic HTML: Renders as `<span>` element

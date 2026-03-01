@@ -1,0 +1,100 @@
+---
+title: 'Components Overview'
+description: 'Composable primitives for building slide decks in Next.js'
+---
+
+nextjs-slides provides a complete set of React components for building beautiful presentation decks. All components are designed to work together seamlessly and inherit your app's theme through Tailwind CSS variables.
+
+## Component Categories
+
+<CardGroup cols={2}>
+  <Card title="Layout Components" icon="grid" href="/components/layout">
+    Full-screen containers and column layouts for structuring your slides
+  </Card>
+  
+  <Card title="Typography" icon="heading" href="/components/typography">
+    Titles, subtitles, badges, and notes for text content
+  </Card>
+  
+  <Card title="Content Components" icon="code" href="/components/content">
+    Code blocks, lists, and interactive demos
+  </Card>
+  
+  <Card title="Structured Components" icon="list" href="/components/structured">
+    Statement lists and speaker cards for organized information
+  </Card>
+  
+  <Card title="Navigation" icon="arrow-right" href="/components/navigation">
+    Links for navigating between slides and external pages
+  </Card>
+</CardGroup>
+
+## Design Philosophy
+
+All components follow these principles:
+
+- **Theme inheritance** — Components use CSS variables (`--foreground`, `--background`, etc.) compatible with shadcn/ui and Tailwind v4
+- **Responsive by default** — Text scales across breakpoints, layouts adapt to screen size
+- **Composable** — Mix and match primitives to build custom slide designs
+- **Accessible** — Semantic HTML with proper ARIA attributes
+
+## Basic Usage
+
+Import components from `nextjs-slides`:
+
+```tsx
+import {
+  Slide,
+  SlideTitle,
+  SlideSubtitle,
+  SlideCode,
+  SlideList,
+  SlideListItem
+} from 'nextjs-slides';
+
+export const slides = [
+  <Slide key="intro">
+    <SlideTitle>Hello World</SlideTitle>
+    <SlideSubtitle>A simple slide</SlideSubtitle>
+  </Slide>,
+  
+  <Slide key="features" align="left">
+    <SlideTitle>Features</SlideTitle>
+    <SlideList>
+      <SlideListItem>Keyboard navigation</SlideListItem>
+      <SlideListItem>Syntax highlighting</SlideListItem>
+      <SlideListItem>View transitions</SlideListItem>
+    </SlideList>
+  </Slide>
+];
+```
+
+## Styling
+
+All components accept a `className` prop for custom styling. Override the responsive defaults when needed:
+
+```tsx
+<SlideTitle className="text-3xl sm:text-4xl">
+  Custom sized title
+</SlideTitle>
+```
+
+The library's CSS custom properties can be overridden in your global styles:
+
+```css
+:root {
+  --nxs-code-bg: #1e1e1e;
+  --sh-keyword: #569cd6;
+  --sh-string: #ce9178;
+}
+```
+
+## Next Steps
+
+Explore each component category to learn about props, usage patterns, and examples:
+
+- [Layout Components](/components/layout) — `Slide`, `SlideColumns`, `SlideSplitLayout`
+- [Typography](/components/typography) — Headings, badges, and notes
+- [Content Components](/components/content) — Code, lists, and demos
+- [Structured Components](/components/structured) — Statements and speakers
+- [Navigation](/components/navigation) — Links and routing

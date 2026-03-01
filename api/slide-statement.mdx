@@ -1,0 +1,113 @@
+---
+title: SlideStatement
+description: API reference for SlideStatementList and SlideStatement components used for structured content blocks
+---
+
+## SlideStatementList
+
+Container for `SlideStatement` items. Adds border separators between statements automatically.
+
+### Props
+
+<ParamField path="children" type="React.ReactNode" required>
+  The `SlideStatement` components to display
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the container
+</ParamField>
+
+### Usage
+
+```tsx
+import { SlideStatementList, SlideStatement } from 'nextjs-slides';
+
+export default function MySlide() {
+  return (
+    <Slide>
+      <SlideTitle>Key Features</SlideTitle>
+      <SlideStatementList>
+        <SlideStatement
+          title="Fast Performance"
+          description="Built on Next.js 15 with optimized rendering"
+        />
+        <SlideStatement
+          title="Type Safe"
+          description="Full TypeScript support out of the box"
+        />
+        <SlideStatement
+          title="Customizable"
+          description="Override styles with Tailwind classes"
+        />
+      </SlideStatementList>
+    </Slide>
+  );
+}
+```
+
+---
+
+## SlideStatement
+
+Title + description pair for structured content blocks. Use inside a `SlideStatementList` for automatic border separators.
+
+### Props
+
+<ParamField path="title" type="string" required>
+  Bold heading text for the statement
+</ParamField>
+
+<ParamField path="description" type="string">
+  Optional muted description text below the title
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the statement container
+</ParamField>
+
+### Usage
+
+```tsx
+import { SlideStatement } from 'nextjs-slides';
+
+<SlideStatement
+  title="Responsive Design"
+  description="Adapts to any screen size with mobile-first approach"
+/>
+```
+
+### Standalone Usage
+
+```tsx
+import { Slide, SlideTitle, SlideStatement } from 'nextjs-slides';
+
+export default function MySlide() {
+  return (
+    <Slide>
+      <SlideTitle>Single Statement</SlideTitle>
+      <SlideStatement
+        title="Important Point"
+        description="This statement stands alone without a list"
+      />
+    </Slide>
+  );
+}
+```
+
+### Styling
+
+The component applies automatic border separators when used inside `SlideStatementList`:
+
+- Top border on each item
+- Bottom border on the last item
+- Responsive padding that increases on larger screens
+
+```tsx
+<SlideStatementList className="max-w-3xl">
+  <SlideStatement
+    title="Custom Styled"
+    description="Override with Tailwind classes"
+    className="bg-foreground/5"
+  />
+</SlideStatementList>
+```

@@ -1,0 +1,60 @@
+---
+title: SlideSubtitle
+description: Secondary text component for slides with muted styling
+---
+
+## SlideSubtitle
+
+Secondary text below a title. Renders a `<p>` in a muted foreground color with responsive sizing (`text-lg` to `text-2xl`).
+
+## Props
+
+<ParamField path="children" type="React.ReactNode" required>
+  The subtitle content to display
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply
+</ParamField>
+
+## Usage
+
+```tsx
+import { Slide, SlideTitle, SlideSubtitle } from 'nextjs-slides';
+
+export default function MySlide() {
+  return (
+    <Slide>
+      <SlideTitle>Building with React</SlideTitle>
+      <SlideSubtitle>Modern patterns and best practices</SlideSubtitle>
+    </Slide>
+  );
+}
+```
+
+## Multiple Subtitles
+
+```tsx
+<Slide align="left">
+  <SlideTitle>API Design</SlideTitle>
+  <SlideSubtitle>RESTful endpoints and GraphQL</SlideSubtitle>
+  <SlideSubtitle className="mt-2">Performance considerations</SlideSubtitle>
+</Slide>
+```
+
+## With Badge and Title
+
+```tsx
+<Slide align="center">
+  <SlideBadge>Chapter 1</SlideBadge>
+  <SlideTitle>Getting Started</SlideTitle>
+  <SlideSubtitle>Everything you need to know</SlideSubtitle>
+</Slide>
+```
+
+## Styling Details
+
+- Default font size: `text-lg` (mobile) to `text-2xl` (large screens)
+- Color: `text-muted-foreground`
+- Semantic HTML: Renders as `<p>` element
+- Inherits text alignment from parent `Slide` component

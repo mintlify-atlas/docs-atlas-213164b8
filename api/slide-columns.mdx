@@ -1,0 +1,134 @@
+---
+title: "SlideColumns"
+description: "Inline two-column grid for use inside a Slide component"
+---
+
+## Overview
+
+The `SlideColumns` component creates an inline two-column grid layout for use **inside** a `Slide`.
+
+Use this when you need a title or other content above two columns. For a full-viewport two-column slide, use [SlideSplitLayout](/api/slide-split-layout) instead.
+
+## Props
+
+<ParamField path="left" type="React.ReactNode" required>
+  Content to display in the left column.
+</ParamField>
+
+<ParamField path="right" type="React.ReactNode" required>
+  Content to display in the right column.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Optional CSS classes to customize the columns container.
+</ParamField>
+
+## Usage Examples
+
+### Basic Two-Column Layout
+
+```tsx
+import { Slide, SlideTitle, SlideColumns } from 'nextjs-slides';
+
+export default function MySlide() {
+  return (
+    <Slide>
+      <SlideTitle>Comparison</SlideTitle>
+      <SlideColumns
+        left={
+          <div>
+            <h3>Before</h3>
+            <p>Manual slide management</p>
+            <p>Complex routing logic</p>
+          </div>
+        }
+        right={
+          <div>
+            <h3>After</h3>
+            <p>Simple component-based slides</p>
+            <p>Built-in navigation</p>
+          </div>
+        }
+      />
+    </Slide>
+  );
+}
+```
+
+### Code Comparison
+
+```tsx
+import { Slide, SlideTitle, SlideColumns, SlideCode } from 'nextjs-slides';
+
+export default function MySlide() {
+  return (
+    <Slide>
+      <SlideTitle>Old vs New</SlideTitle>
+      <SlideColumns
+        left={
+          <SlideCode title="old.js">{`
+function oldWay() {
+  // Complex setup
+  const slides = [];
+  return slides;
+}
+          `}</SlideCode>
+        }
+        right={
+          <SlideCode title="new.tsx">{`
+function newWay() {
+  return <Slide>Simple!</Slide>;
+}
+          `}</SlideCode>
+        }
+      />
+    </Slide>
+  );
+}
+```
+
+### With Lists
+
+```tsx
+import {
+  Slide,
+  SlideTitle,
+  SlideColumns,
+  SlideList,
+  SlideListItem,
+} from 'nextjs-slides';
+
+export default function MySlide() {
+  return (
+    <Slide>
+      <SlideTitle>Features by Category</SlideTitle>
+      <SlideColumns
+        left={
+          <div>
+            <h3>Developer Experience</h3>
+            <SlideList>
+              <SlideListItem>TypeScript support</SlideListItem>
+              <SlideListItem>Hot reload</SlideListItem>
+              <SlideListItem>Zero config</SlideListItem>
+            </SlideList>
+          </div>
+        }
+        right={
+          <div>
+            <h3>Performance</h3>
+            <SlideList>
+              <SlideListItem>View Transitions</SlideListItem>
+              <SlideListItem>Optimized rendering</SlideListItem>
+              <SlideListItem>Fast navigation</SlideListItem>
+            </SlideList>
+          </div>
+        }
+      />
+    </Slide>
+  );
+}
+```
+
+## Source Location
+
+`src/primitives.tsx:79`

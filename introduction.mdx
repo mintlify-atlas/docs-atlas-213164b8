@@ -1,0 +1,86 @@
+---
+title: Introduction
+description: Composable slide deck primitives for Next.js — powered by React 19 ViewTransitions, Tailwind CSS v4, and highlight.js syntax highlighting.
+---
+
+# nextjs-slides
+
+Build full presentations from React components with URL-based routing, keyboard navigation, progress indicators, and smooth slide transitions — all declarative.
+
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Get started in minutes with a step-by-step guide to creating your first slide deck
+  </Card>
+  <Card title="Installation" icon="download" href="/installation">
+    Install the package and configure your Next.js project
+  </Card>
+</CardGroup>
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="React 19 ViewTransitions" icon="wand-magic-sparkles">
+    Smooth slide transitions powered by the React 19 ViewTransition component with addTransitionType()
+  </Card>
+  <Card title="Tailwind CSS v4" icon="palette">
+    Fully styled with Tailwind utilities, inherits your app's theme via CSS variables
+  </Card>
+  <Card title="Syntax Highlighting" icon="code">
+    Beautiful code blocks with highlight.js supporting JavaScript, TypeScript, and HTML
+  </Card>
+  <Card title="Keyboard Navigation" icon="keyboard">
+    Navigate with arrow keys and spacebar, with smart input detection
+  </Card>
+  <Card title="Speaker Notes" icon="note-sticky">
+    Markdown-based speaker notes with phone sync for presenting
+  </Card>
+  <Card title="URL-based Routing" icon="route">
+    Each slide is a route — shareable, bookmarkable, and SEO-friendly
+  </Card>
+</CardGroup>
+
+## What You Can Build
+
+- **Technical presentations** with syntax-highlighted code examples
+- **Product demos** with interactive components and breakout pages
+- **Conference talks** with speaker notes synced to your phone
+- **Educational content** with step-by-step walkthroughs
+- **Multiple slide decks** with different themes and fonts
+
+## Architecture
+
+nextjs-slides provides composable primitives that work with Next.js App Router:
+
+- **`<SlideDeck>`** — The provider component that manages navigation, keyboard events, and progress
+- **Layout primitives** — `<Slide>`, `<SlideColumns>`, `<SlideSplitLayout>` for structuring content
+- **Typography primitives** — `<SlideTitle>`, `<SlideSubtitle>`, `<SlideBadge>`, and more
+- **Content primitives** — `<SlideCode>`, `<SlideList>`, `<SlideDemo>` for rich content
+- **Navigation helpers** — `getSlide()`, `generateSlideParams()` for Next.js routing
+
+<Note>
+  This library inherits your app's theme through CSS variables (`--foreground`, `--background`, `--primary`, etc.), making it compatible with shadcn/ui and any Tailwind v4 setup.
+</Note>
+
+## Live Demo
+
+Check out the live demo to see nextjs-slides in action:
+
+**[View Live Demo →](https://nextjs-slides.vercel.app/)**
+
+The demo showcases:
+- Two complete slide decks with different themes (Geist and Playfair Display)
+- All available primitives and components
+- Speaker notes with phone sync
+- Interactive breakout pages
+- Custom syntax highlighting themes
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install nextjs-slides and configure peer dependencies
+  </Card>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Create your first slide deck in minutes
+  </Card>
+</CardGroup>

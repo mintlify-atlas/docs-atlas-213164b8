@@ -1,0 +1,259 @@
+---
+title: 'Typography Components'
+description: 'Titles, subtitles, badges, and notes for slide text content'
+---
+
+Typography components provide semantic text elements with responsive sizing and theme-aware colors. All text scales automatically across breakpoints.
+
+## SlideTitle
+
+Primary heading for a slide. Renders an `<h1>` with responsive sizing that scales from `text-4xl` to `text-7xl`.
+
+### Props
+
+<ParamField path="children" type="React.ReactNode" required>
+  The title text content
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to override default sizing or styling
+</ParamField>
+
+### Usage
+
+```tsx
+import { Slide, SlideTitle } from 'nextjs-slides';
+
+<Slide>
+  <SlideTitle>Welcome to My Talk</SlideTitle>
+</Slide>
+```
+
+### Custom sizing
+
+Override the default responsive scale:
+
+```tsx
+<SlideTitle className="text-3xl sm:text-4xl md:text-5xl">
+  Smaller Title
+</SlideTitle>
+```
+
+<Note>
+  The default sizing is `text-4xl sm:text-5xl md:text-6xl lg:text-7xl` with `-0.04em` letter spacing and `font-black` weight.
+</Note>
+
+## SlideSubtitle
+
+Secondary text below a title. Renders a `<p>` in a muted foreground color with responsive sizing (`text-lg` to `text-2xl`).
+
+### Props
+
+<ParamField path="children" type="React.ReactNode" required>
+  The subtitle text content
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for custom styling
+</ParamField>
+
+### Usage
+
+```tsx
+import { Slide, SlideTitle, SlideSubtitle } from 'nextjs-slides';
+
+<Slide>
+  <SlideTitle>Next.js Slides</SlideTitle>
+  <SlideSubtitle>Composable primitives for presentations</SlideSubtitle>
+</Slide>
+```
+
+<Note>
+  Uses `text-muted-foreground` color for visual hierarchy. Default sizing is `text-lg sm:text-xl md:text-2xl`.
+</Note>
+
+## SlideBadge
+
+Small pill-shaped label, typically placed above a title to categorize the slide (e.g., component name, topic tag).
+
+### Props
+
+<ParamField path="children" type="React.ReactNode" required>
+  The badge text content
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for custom styling
+</ParamField>
+
+### Usage
+
+```tsx
+import { Slide, SlideBadge, SlideTitle } from 'nextjs-slides';
+
+<Slide>
+  <SlideBadge>Component Library</SlideBadge>
+  <SlideTitle>Button</SlideTitle>
+</Slide>
+```
+
+### Multiple badges
+
+```tsx
+<Slide>
+  <SlideBadge>React</SlideBadge>
+  <SlideTitle>Hooks Deep Dive</SlideTitle>
+</Slide>
+```
+
+<Note>
+  Renders as an inverted pill (`bg-foreground text-background`) with rounded corners, `text-sm`, and `font-semibold`.
+</Note>
+
+## SlideHeaderBadge
+
+Italic accent text for slide headers — use for event names, series labels, or other branding above the title.
+
+### Props
+
+<ParamField path="children" type="React.ReactNode" required>
+  The header badge text content
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for custom styling
+</ParamField>
+
+### Usage
+
+```tsx
+import { Slide, SlideHeaderBadge, SlideTitle } from 'nextjs-slides';
+
+<Slide>
+  <SlideHeaderBadge>React Conference 2024</SlideHeaderBadge>
+  <SlideTitle>Building Modern UIs</SlideTitle>
+</Slide>
+```
+
+### For branding
+
+```tsx
+<Slide>
+  <SlideHeaderBadge>Tech Talk Series</SlideHeaderBadge>
+  <SlideTitle>Episode 5: Performance</SlideTitle>
+</Slide>
+```
+
+<Note>
+  Renders in italic style with `text-xl sm:text-2xl` sizing and `font-semibold` weight.
+</Note>
+
+## SlideNote
+
+Small footnote text in a faded color, typically placed at the bottom of a slide for annotations or caveats.
+
+### Props
+
+<ParamField path="children" type="React.ReactNode" required>
+  The note text content
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for custom styling
+</ParamField>
+
+### Usage
+
+```tsx
+import { Slide, SlideTitle, SlideNote } from 'nextjs-slides';
+
+<Slide>
+  <SlideTitle>Performance Metrics</SlideTitle>
+  <p>Our app loads in under 1 second</p>
+  <SlideNote>* Tested on desktop with fast 3G connection</SlideNote>
+</Slide>
+```
+
+### Multiple notes
+
+```tsx
+<Slide align="left">
+  <SlideTitle>API Usage</SlideTitle>
+  <SlideCode title="api.ts">{`
+const response = await fetch('/api/data');
+  `}</SlideCode>
+  <SlideNote>Requires authentication token in headers</SlideNote>
+  <SlideNote>Rate limited to 100 requests/minute</SlideNote>
+</Slide>
+```
+
+<Note>
+  Uses `text-muted-foreground` with `text-base sm:text-lg` sizing for subtle annotations.
+</Note>
+
+## Complete Example
+
+Combining multiple typography components:
+
+```tsx
+import {
+  Slide,
+  SlideHeaderBadge,
+  SlideBadge,
+  SlideTitle,
+  SlideSubtitle,
+  SlideNote
+} from 'nextjs-slides';
+
+<Slide>
+  <SlideHeaderBadge>Next.js Conf 2024</SlideHeaderBadge>
+  <SlideBadge>Keynote</SlideBadge>
+  <SlideTitle>The Future of Web Development</SlideTitle>
+  <SlideSubtitle>
+    Exploring new paradigms in full-stack applications
+  </SlideSubtitle>
+  <SlideNote>Slides available at nextjs-conf.com</SlideNote>
+</Slide>
+```
+
+## Styling Patterns
+
+### Custom colors
+
+Override text colors using Tailwind utilities:
+
+```tsx
+<SlideTitle className="text-blue-500">Blue Title</SlideTitle>
+<SlideSubtitle className="text-gray-400">Gray subtitle</SlideSubtitle>
+```
+
+### Custom fonts
+
+Apply different font families:
+
+```tsx
+<SlideTitle className="font-pixel">Pixel Font Title</SlideTitle>
+<SlideSubtitle className="font-mono">Monospace subtitle</SlideSubtitle>
+```
+
+### Responsive overrides
+
+Customize responsive behavior:
+
+```tsx
+<SlideTitle className="text-2xl sm:text-3xl md:text-4xl">
+  Custom responsive sizing
+</SlideTitle>
+```
+
+## Responsive Behavior
+
+All typography components scale automatically:
+
+- **SlideTitle**: `text-4xl → text-5xl → text-6xl → text-7xl`
+- **SlideSubtitle**: `text-lg → text-xl → text-2xl`
+- **SlideHeaderBadge**: `text-xl → text-2xl`
+- **SlideNote**: `text-base → text-lg`
+- **SlideBadge**: Fixed `text-sm`
+
+Override any default with the `className` prop.

@@ -1,0 +1,189 @@
+---
+title: Installation
+description: Install nextjs-slides and configure it in your Next.js project with Tailwind CSS v4 and React 19.
+---
+
+## Prerequisites
+
+Before installing nextjs-slides, ensure your project meets these requirements:
+
+- **Next.js** >= 15.0.0
+- **React** >= 19.0.0
+- **React DOM** >= 19.0.0
+- **Tailwind CSS** >= 4.0.0
+
+<Note>
+  This library requires React 19 for ViewTransitions and Tailwind CSS v4 for the `@source` directive that enables automatic utility class scanning.
+</Note>
+
+## Install the Package
+
+Install nextjs-slides using your preferred package manager:
+
+<CodeGroup>
+
+```bash npm
+npm install nextjs-slides
+```
+
+```bash yarn
+yarn add nextjs-slides
+```
+
+```bash pnpm
+pnpm add nextjs-slides
+```
+
+</CodeGroup>
+
+## Peer Dependencies
+
+If you don't already have the peer dependencies installed, add them to your project:
+
+<CodeGroup>
+
+```bash npm
+npm install next@latest react@latest react-dom@latest tailwindcss@latest
+```
+
+```bash yarn
+yarn add next@latest react@latest react-dom@latest tailwindcss@latest
+```
+
+```bash pnpm
+pnpm add next@latest react@latest react-dom@latest tailwindcss@latest
+```
+
+</CodeGroup>
+
+<Info>
+  The package also includes `clsx`, `tailwind-merge`, and `highlight.js` as direct dependencies, so you don't need to install them separately.
+</Info>
+
+## Import the Stylesheet
+
+Add the nextjs-slides stylesheet to your root layout or global CSS file. This must come **after** the Tailwind CSS import:
+
+```css globals.css
+@import 'tailwindcss';
+@import 'nextjs-slides/styles.css';
+```
+
+<Tip>
+  The stylesheet includes an `@source` directive that tells Tailwind v4 to scan the library's component files for utility classes — no extra configuration needed!
+</Tip>
+
+## What's Included
+
+The `nextjs-slides/styles.css` file provides:
+
+- **Syntax highlighting theme** — CSS variables for code blocks (`--nxs-code-*` and `--sh-*`)
+- **Slide transition animations** — `::view-transition-*` animations for smooth slide changes
+- **Tailwind source directive** — Automatic utility class scanning for the library
+
+## Verify Installation
+
+To verify everything is set up correctly, check that:
+
+1. The stylesheet is imported in your global CSS **after** Tailwind
+2. Your project is using Next.js 15+, React 19+, and Tailwind CSS 4+
+3. You can import components from the package:
+
+```tsx
+import { Slide, SlideTitle, SlideDeck } from 'nextjs-slides';
+```
+
+## Optional: Geist Fonts
+
+For the best visual experience, you can optionally install the Geist font family:
+
+<CodeGroup>
+
+```bash npm
+npm install geist
+```
+
+```bash yarn
+yarn add geist
+```
+
+```bash pnpm
+pnpm add geist
+```
+
+</CodeGroup>
+
+Then configure the fonts in your root layout:
+
+```tsx app/layout.tsx
+import { GeistSans } from 'geist/font/sans';
+import { GeistMono } from 'geist/font/mono';
+import { GeistPixelSquare } from 'geist/font/pixel';
+
+export default function RootLayout({ children }) {
+  return (
+    <html
+      lang="en"
+      className={`${GeistSans.variable} ${GeistMono.variable} ${GeistPixelSquare.variable}`}
+    >
+      <body className={GeistSans.className}>{children}</body>
+    </html>
+  );
+}
+```
+
+And add the font variables to your global CSS:
+
+```css globals.css
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-pixel:
+    var(--font-geist-pixel-square), var(--font-geist-sans), ui-sans-serif,
+    system-ui, sans-serif;
+}
+```
+
+Use `className="font-pixel"` on any primitive where you want the pixel display font.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Slide utility classes not applying">
+    Make sure `nextjs-slides/styles.css` is imported **after** `tailwindcss` in your global CSS. If styles still don't apply, you can manually add the source directive:
+
+    ```css globals.css
+    @source "../node_modules/nextjs-slides/dist";
+    ```
+
+    Adjust the path to be relative to your CSS file location.
+  </Accordion>
+
+  <Accordion title="Syntax highlighting looks broken">
+    Ensure you've imported `nextjs-slides/styles.css` in your root layout or global CSS. The `--sh-*` variables must be in scope for highlight.js tokens to display correctly.
+  </Accordion>
+
+  <Accordion title="Split layout not stacking on mobile">
+    Import the stylesheet without a layer:
+
+    ```css
+    @import "nextjs-slides/styles.css";
+    ```
+
+    Not:
+
+    ```css
+    @import "nextjs-slides/styles.css" layer(base);
+    ```
+
+    Layered imports can be overridden by Tailwind utilities.
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+Now that nextjs-slides is installed, you're ready to create your first slide deck:
+
+<Card title="Quick Start" icon="rocket" href="/quickstart">
+  Follow the step-by-step guide to build your first presentation
+</Card>
