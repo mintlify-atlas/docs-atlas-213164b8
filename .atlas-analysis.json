@@ -1,0 +1,167 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "nextjs-slides",
+  "projectDescription": "Composable slide deck primitives for Next.js with React 19 ViewTransitions, Tailwind v4, and syntax highlighting",
+  "theme": "palm",
+  "primaryColor": "#000000",
+  "lightColor": "#3b82f6",
+  "darkColor": "#60a5fa",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/slide-deck",
+              "concepts/routing",
+              "concepts/keyboard-navigation",
+              "concepts/animations"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "components/overview",
+              "components/layout",
+              "components/typography",
+              "components/content",
+              "components/structured",
+              "components/navigation"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "advanced/speaker-notes",
+              "advanced/phone-sync",
+              "advanced/multiple-decks",
+              "advanced/breakout-pages",
+              "advanced/styling"
+            ]
+          },
+          {
+            "group": "Examples",
+            "pages": [
+              "examples/basic-presentation",
+              "examples/code-slides",
+              "examples/interactive-demos",
+              "examples/custom-styling"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Provider",
+            "pages": [
+              "api/slide-deck"
+            ]
+          },
+          {
+            "group": "Layout Components",
+            "pages": [
+              "api/slide",
+              "api/slide-columns",
+              "api/slide-split-layout"
+            ]
+          },
+          {
+            "group": "Typography Components",
+            "pages": [
+              "api/slide-title",
+              "api/slide-subtitle",
+              "api/slide-badge",
+              "api/slide-header-badge",
+              "api/slide-note"
+            ]
+          },
+          {
+            "group": "Content Components",
+            "pages": [
+              "api/slide-code",
+              "api/slide-list",
+              "api/slide-demo"
+            ]
+          },
+          {
+            "group": "Structured Components",
+            "pages": [
+              "api/slide-statement",
+              "api/slide-speaker"
+            ]
+          },
+          {
+            "group": "Navigation Components",
+            "pages": [
+              "api/slide-link"
+            ]
+          },
+          {
+            "group": "Utilities",
+            "pages": [
+              "api/get-slide",
+              "api/parse-speaker-notes",
+              "api/slide-notes-view"
+            ]
+          },
+          {
+            "group": "Sync API",
+            "pages": [
+              "api/sync-handlers"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "React 19 ViewTransitions for smooth slide animations",
+    "Tailwind CSS v4 styling with customizable themes",
+    "Syntax highlighting with highlight.js",
+    "URL-based routing with Next.js App Router",
+    "Keyboard navigation (arrow keys and spacebar)",
+    "Speaker notes with phone sync capability",
+    "Interactive component demos within slides",
+    "Multiple deck support with custom base paths",
+    "Responsive design for all screen sizes"
+  ],
+  "publicApiSurface": [
+    "SlideDeck",
+    "Slide",
+    "SlideColumns",
+    "SlideSplitLayout",
+    "SlideTitle",
+    "SlideSubtitle",
+    "SlideBadge",
+    "SlideHeaderBadge",
+    "SlideNote",
+    "SlideCode",
+    "SlideList",
+    "SlideListItem",
+    "SlideDemo",
+    "SlideStatementList",
+    "SlideStatement",
+    "SlideSpeaker",
+    "SlideSpeakerGrid",
+    "SlideSpeakerList",
+    "SlideLink",
+    "getSlide",
+    "generateSlideParams",
+    "parseSpeakerNotes",
+    "SlideNotesView",
+    "GET /sync",
+    "POST /sync"
+  ]
+}
